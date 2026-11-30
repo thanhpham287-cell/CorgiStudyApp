@@ -118,7 +118,7 @@ pub fn apply_palette_to_style(style: &mut Style, p: &Palette, m: &UiMetrics) {
 
     visuals.panel_fill = p.bg;
     visuals.window_fill = p.elevated;
-    visuals.window_stroke = Stroke::new(1.0, p.border);
+    visuals.window_stroke = Stroke::new(1.0_f32, p.border);
     visuals.window_rounding = Rounding::same(m.radius_lg);
     visuals.menu_rounding = Rounding::same(m.radius_md);
     visuals.extreme_bg_color = p.surface_alt;
@@ -126,11 +126,11 @@ pub fn apply_palette_to_style(style: &mut Style, p: &Palette, m: &UiMetrics) {
     visuals.code_bg_color = p.surface_alt;
 
     visuals.selection.bg_fill = with_alpha(p.primary, if p.is_dark { 75 } else { 52 });
-    visuals.selection.stroke = Stroke::new(1.5, p.primary);
+    visuals.selection.stroke = Stroke::new(1.5_f32, p.primary);
     visuals.hyperlink_color = p.primary;
     visuals.error_fg_color = p.danger;
     visuals.warn_fg_color = p.warning;
-    visuals.text_cursor.stroke = Stroke::new(2.0, p.primary);
+    visuals.text_cursor.stroke = Stroke::new(2.0_f32, p.primary);
 
     visuals.window_shadow = Shadow {
         offset: egui::vec2(0.0, 6.0),
@@ -150,32 +150,32 @@ pub fn apply_palette_to_style(style: &mut Style, p: &Palette, m: &UiMetrics) {
     let w = &mut visuals.widgets;
     w.noninteractive.bg_fill = p.card;
     w.noninteractive.weak_bg_fill = p.surface;
-    w.noninteractive.bg_stroke = Stroke::new(1.0, p.border);
-    w.noninteractive.fg_stroke = Stroke::new(1.0, p.text);
+    w.noninteractive.bg_stroke = Stroke::new(1.0_f32, p.border);
+    w.noninteractive.fg_stroke = Stroke::new(1.0_f32, p.text);
     w.noninteractive.rounding = r_sm;
 
     w.inactive.bg_fill = p.surface_alt;
     w.inactive.weak_bg_fill = p.surface;
-    w.inactive.bg_stroke = Stroke::new(1.0, p.border);
-    w.inactive.fg_stroke = Stroke::new(1.0, p.text);
+    w.inactive.bg_stroke = Stroke::new(1.0_f32, p.border);
+    w.inactive.fg_stroke = Stroke::new(1.0_f32, p.text);
     w.inactive.rounding = r_sm;
 
     w.hovered.bg_fill = p.surface_alt.lerp_to_gamma(p.primary, 0.10);
     w.hovered.weak_bg_fill = p.surface_alt;
-    w.hovered.bg_stroke = Stroke::new(1.0, p.border_strong);
-    w.hovered.fg_stroke = Stroke::new(1.0, p.text_strong);
+    w.hovered.bg_stroke = Stroke::new(1.0_f32, p.border_strong);
+    w.hovered.fg_stroke = Stroke::new(1.0_f32, p.text_strong);
     w.hovered.rounding = r_sm;
 
     w.active.bg_fill = p.surface_alt.lerp_to_gamma(p.primary, 0.18);
     w.active.weak_bg_fill = p.surface_alt.lerp_to_gamma(p.primary, 0.18);
-    w.active.bg_stroke = Stroke::new(1.5, p.focus);
-    w.active.fg_stroke = Stroke::new(1.0, p.text_strong);
+    w.active.bg_stroke = Stroke::new(1.5_f32, p.focus);
+    w.active.fg_stroke = Stroke::new(1.0_f32, p.text_strong);
     w.active.rounding = r_sm;
 
     w.open.bg_fill = p.surface_alt;
     w.open.weak_bg_fill = p.surface_alt;
-    w.open.bg_stroke = Stroke::new(1.0, p.focus);
-    w.open.fg_stroke = Stroke::new(1.0, p.text_strong);
+    w.open.bg_stroke = Stroke::new(1.0_f32, p.focus);
+    w.open.fg_stroke = Stroke::new(1.0_f32, p.text_strong);
     w.open.rounding = r_sm;
 
     style.visuals = visuals;

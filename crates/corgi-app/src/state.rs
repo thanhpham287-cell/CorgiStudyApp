@@ -482,6 +482,7 @@ impl AppState {
                     .settings
                     .pomodoro_cycles_before_long_break
                     .max(1);
+                #[allow(clippy::manual_is_multiple_of)]
                 let next_mode = if self.pomodoro.completed_work_cycles % cycles_target == 0 {
                     PomodoroSessionKind::LongBreak
                 } else {

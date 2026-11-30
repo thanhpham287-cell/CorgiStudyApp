@@ -213,7 +213,7 @@ impl<'a> Tag<'a> {
             (
                 with_alpha(accent, if p.is_dark { 40 } else { 26 }),
                 accent,
-                Stroke::new(1.0, with_alpha(accent, 90)),
+                Stroke::new(1.0_f32, with_alpha(accent, 90)),
             )
         };
 

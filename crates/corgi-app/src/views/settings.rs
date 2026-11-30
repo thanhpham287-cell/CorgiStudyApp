@@ -402,7 +402,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
                         for info in &state.study.settings.backups {
                             egui::Frame::none()
                                 .fill(p.surface)
-                                .stroke(Stroke::new(1.0, p.border))
+                                .stroke(Stroke::new(1.0_f32, p.border))
                                 .rounding(egui::Rounding::same(m.radius_sm))
                                 .inner_margin(egui::Margin::symmetric(12.0, 8.0))
                                 .show(ui, |ui| {

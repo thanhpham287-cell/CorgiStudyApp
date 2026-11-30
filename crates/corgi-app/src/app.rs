@@ -55,7 +55,7 @@ impl eframe::App for CorgiApp {
             .frame(
                 Frame::none()
                     .fill(p.surface)
-                    .stroke(Stroke::new(1.0, p.border))
+                    .stroke(Stroke::new(1.0_f32, p.border))
                     .inner_margin(Margin::symmetric(14.0, 8.0)),
             )
             .show(ctx, |ui| {
@@ -70,7 +70,7 @@ impl eframe::App for CorgiApp {
                 .frame(
                     Frame::none()
                         .fill(p.surface)
-                        .stroke(Stroke::new(1.0, p.border))
+                        .stroke(Stroke::new(1.0_f32, p.border))
                         .inner_margin(Margin::symmetric(10.0, 14.0)),
                 )
                 .show(ctx, |ui| {
@@ -166,7 +166,7 @@ fn show_sidebar(ui: &mut egui::Ui, state: &mut AppState) {
                 )
                 .fill(fill)
                 .stroke(if selected {
-                    Stroke::new(1.0, with_alpha(p.primary, 90))
+                    Stroke::new(1.0_f32, with_alpha(p.primary, 90))
                 } else {
                     Stroke::NONE
                 })
@@ -501,6 +501,7 @@ fn show_pomodoro_completion_modal(ctx: &egui::Context, state: &mut AppState) {
                 .settings
                 .pomodoro_cycles_before_long_break
                 .max(1);
+            #[allow(clippy::manual_is_multiple_of)]
             let break_mode = if state.pomodoro.completed_work_cycles % cycles_target == 0 {
                 PomodoroSessionKind::LongBreak
             } else {

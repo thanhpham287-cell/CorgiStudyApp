@@ -101,7 +101,7 @@ impl Card {
         let margin = self.padding.unwrap_or_else(|| m.card_margin());
         let rounding = self.rounding.unwrap_or_else(|| Rounding::same(m.radius_lg));
         let stroke = if self.bordered {
-            Stroke::new(1.0, self.border_color.unwrap_or(p.border))
+            Stroke::new(1.0_f32, self.border_color.unwrap_or(p.border))
         } else {
             Stroke::NONE
         };
@@ -220,7 +220,7 @@ impl Widget for StatCard<'_> {
         let min_w = self.width.unwrap_or(0.0);
         let frame = Frame::none()
             .fill(p.card)
-            .stroke(Stroke::new(1.0, p.border))
+            .stroke(Stroke::new(1.0_f32, p.border))
             .rounding(Rounding::same(m.radius_lg))
             .inner_margin(Margin::symmetric(m.card_padding, 14.0));
 

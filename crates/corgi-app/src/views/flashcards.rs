@@ -433,7 +433,7 @@ fn render_study_mode(ui: &mut Ui, state: &mut AppState, now: i64, p: &Palette, m
                         p.primary,
                         if p.is_dark { 22 } else { 14 },
                     ))
-                    .stroke(Stroke::new(1.0, p.border))
+                    .stroke(Stroke::new(1.0_f32, p.border))
                     .rounding(egui::Rounding::same(m.radius_md))
                     .inner_margin(egui::Margin::same(16.0))
                     .show(ui, |ui| {
@@ -566,7 +566,7 @@ fn render_manage_mode(ui: &mut Ui, state: &mut AppState, now: i64, p: &Palette, 
 
                 egui::Frame::none()
                     .fill(p.card)
-                    .stroke(Stroke::new(1.0, p.border))
+                    .stroke(Stroke::new(1.0_f32, p.border))
                     .rounding(egui::Rounding::same(m.radius_md))
                     .inner_margin(egui::Margin::symmetric(12.0, 8.0))
                     .show(ui, |ui| {

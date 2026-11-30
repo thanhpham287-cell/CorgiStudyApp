@@ -70,7 +70,7 @@ impl Widget for DateBadge {
             let text = format!("{:02}/{:02}", self.date.day(), self.date.month());
             let frame = Frame::none()
                 .fill(bg)
-                .stroke(Stroke::new(1.0, border))
+                .stroke(Stroke::new(1.0_f32, border))
                 .rounding(Rounding::same(m.radius_pill))
                 .inner_margin(Margin::symmetric(9.0, 3.0));
             return frame
@@ -84,7 +84,7 @@ impl Widget for DateBadge {
         let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
         if ui.is_rect_visible(rect) {
             let painter = ui.painter();
-            painter.rect(rect, Rounding::same(m.radius_md), bg, Stroke::new(1.0, border));
+            painter.rect(rect, Rounding::same(m.radius_md), bg, Stroke::new(1.0_f32, border));
             let wd = short_weekday(self.date.weekday());
             painter.text(
                 Pos2::new(rect.center().x, rect.min.y + 13.0),
@@ -173,7 +173,7 @@ impl<'a> WeekStrip<'a> {
                     };
 
                     let painter = ui.painter();
-                    painter.rect(rect, Rounding::same(m.radius_sm), bg, Stroke::new(1.0, border));
+                    painter.rect(rect, Rounding::same(m.radius_sm), bg, Stroke::new(1.0_f32, border));
                     painter.text(
                         Pos2::new(rect.center().x, rect.min.y + 12.0),
                         Align2::CENTER_CENTER,
@@ -269,7 +269,7 @@ impl<'a> MiniCalendar<'a> {
 
         Frame::none()
             .fill(p.card)
-            .stroke(Stroke::new(1.0, p.border))
+            .stroke(Stroke::new(1.0_f32, p.border))
             .rounding(Rounding::same(m.radius_lg))
             .inner_margin(Margin::same(12.0))
             .show(ui, |ui| {
@@ -343,7 +343,7 @@ impl<'a> MiniCalendar<'a> {
                 ui.add_space(4.0);
 
                 // 6-row grid.
-                let total_cells = ((leading_blanks as u32 + days_in_month + 6) / 7) * 7;
+                let total_cells = (leading_blanks as u32 + days_in_month).div_ceil(7) * 7;
                 for row_start in (0..total_cells).step_by(7) {
                     ui.horizontal(|ui| {
                         ui.spacing_mut().item_spacing.x = 4.0;
@@ -375,7 +375,7 @@ impl<'a> MiniCalendar<'a> {
                                     (
                                         with_alpha(p.primary, if p.is_dark { 36 } else { 24 }),
                                         p.primary,
-                                        Stroke::new(1.0, p.primary),
+                                        Stroke::new(1.0_f32, p.primary),
                                     )
                                 } else {
                                     (Color32::TRANSPARENT, p.text, Stroke::NONE)

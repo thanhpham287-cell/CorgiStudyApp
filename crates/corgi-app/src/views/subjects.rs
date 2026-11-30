@@ -457,7 +457,7 @@ fn render_color_swatches(ui: &mut Ui, current_hex: &mut String, active_border: C
                     ui.painter().circle_stroke(
                         rect.center(),
                         size.x * 0.48,
-                        Stroke::new(2.0, active_border),
+                        Stroke::new(2.0_f32, active_border),
                     );
                 }
             }

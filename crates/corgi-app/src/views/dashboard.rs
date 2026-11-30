@@ -194,7 +194,7 @@ fn show_todays_focus(ui: &mut Ui, state: &mut AppState) {
                             p.surface_alt
                         })
                         .stroke(Stroke::new(
-                            1.0,
+                            1.0_f32,
                             if is_active_pomo { p.primary } else { p.border },
                         ))
                         .rounding(Rounding::same(m.radius_sm))
@@ -321,7 +321,7 @@ fn show_sticky_notes(ui: &mut Ui, state: &mut AppState) {
                         ui.painter().circle_stroke(
                             rect.center(),
                             9.5,
-                            Stroke::new(2.0, p.text_strong),
+                            Stroke::new(2.0_f32, p.text_strong),
                         );
                     }
                     if resp.clicked() {
@@ -406,7 +406,7 @@ fn show_sticky_notes(ui: &mut Ui, state: &mut AppState) {
                     };
                     Frame::none()
                         .fill(card_fill)
-                        .stroke(Stroke::new(1.0, with_alpha(accent, 140)))
+                        .stroke(Stroke::new(1.0_f32, with_alpha(accent, 140)))
                         .rounding(Rounding::same(m.radius_sm))
                         .inner_margin(Margin::symmetric(10.0, 8.0))
                         .show(ui, |ui| {

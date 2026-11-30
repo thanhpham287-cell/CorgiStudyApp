@@ -226,7 +226,7 @@ impl ToastManager {
 
                         let frame = Frame::none()
                             .fill(fill)
-                            .stroke(Stroke::new(1.0, border))
+                            .stroke(Stroke::new(1.0_f32, border))
                             .rounding(Rounding::same(m.radius_lg))
                             .inner_margin(Margin::symmetric(14.0, 10.0))
                             .shadow(Shadow {

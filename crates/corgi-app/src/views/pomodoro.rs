@@ -302,7 +302,7 @@ fn show_focus_bar_chart(ui: &mut Ui, state: &AppState, p: &Palette, m: &UiMetric
                         Pos2::new(rect.min.x, plot_bottom),
                         Pos2::new(rect.max.x, plot_bottom),
                     ],
-                    Stroke::new(1.0, p.border),
+                    Stroke::new(1.0_f32, p.border),
                 );
 
                 let col_w = rect.width() / 7.0;

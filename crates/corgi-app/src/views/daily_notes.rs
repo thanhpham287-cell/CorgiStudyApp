@@ -285,7 +285,7 @@ fn render_daily_sidebar(
 
                 let resp = egui::Frame::none()
                     .fill(fill)
-                    .stroke(egui::Stroke::new(1.0, border))
+                    .stroke(egui::Stroke::new(1.0_f32, border))
                     .rounding(egui::Rounding::same(m.radius_sm))
                     .inner_margin(egui::Margin::symmetric(10.0, 6.0))
                     .show(ui, |ui| {
@@ -462,7 +462,7 @@ fn render_subject_notes_sidebar(
 
                 let resp = egui::Frame::none()
                     .fill(fill)
-                    .stroke(egui::Stroke::new(1.0, border))
+                    .stroke(egui::Stroke::new(1.0_f32, border))
                     .rounding(egui::Rounding::same(m.radius_sm))
                     .inner_margin(egui::Margin::symmetric(10.0, 6.0))
                     .show(ui, |ui| {
@@ -689,7 +689,7 @@ fn render_markdown_editor_pane(
 ) {
     egui::Frame::none()
         .fill(p.card)
-        .stroke(egui::Stroke::new(1.0, p.border))
+        .stroke(egui::Stroke::new(1.0_f32, p.border))
         .rounding(egui::Rounding::same(m.radius_lg))
         .inner_margin(egui::Margin::same(12.0))
         .show(ui, |ui| {
@@ -748,7 +748,7 @@ fn render_markdown_preview_pane(
 ) {
     egui::Frame::none()
         .fill(p.card)
-        .stroke(egui::Stroke::new(1.0, p.border))
+        .stroke(egui::Stroke::new(1.0_f32, p.border))
         .rounding(egui::Rounding::same(m.radius_lg))
         .inner_margin(egui::Margin::same(14.0))
         .show(ui, |ui| {

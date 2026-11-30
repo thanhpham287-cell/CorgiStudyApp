@@ -139,7 +139,7 @@ impl<'a> Modal<'a> {
             .show(ctx, |ui| {
                 let frame = Frame::none()
                     .fill(p.elevated)
-                    .stroke(Stroke::new(1.0, p.border_strong))
+                    .stroke(Stroke::new(1.0_f32, p.border_strong))
                     .rounding(Rounding::same(m.radius_lg))
                     .inner_margin(Margin::same(20.0))
                     .shadow(Shadow {

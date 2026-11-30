@@ -155,7 +155,7 @@ fn make_text_format(
         color,
         italics: italic,
         strikethrough: if strike {
-            Stroke::new(1.0, p.text_muted)
+            Stroke::new(1.0_f32, p.text_muted)
         } else {
             Stroke::NONE
         },
@@ -349,7 +349,7 @@ fn render_markdown_with_scale(ui: &mut Ui, source: &str, heading_scale: f32) {
                 let trimmed = code_buf.trim_end_matches('\n');
                 Frame::none()
                     .fill(p.surface_alt)
-                    .stroke(Stroke::new(1.0, p.border))
+                    .stroke(Stroke::new(1.0_f32, p.border))
                     .rounding(Rounding::same(m.radius_sm))
                     .inner_margin(Margin::same(10.0))
                     .show(ui, |ui| {
@@ -578,7 +578,7 @@ fn render_table(ui: &mut Ui, rows: &[Vec<String>], p: &Palette, m: &UiMetrics) {
     }
     Frame::none()
         .fill(p.card)
-        .stroke(Stroke::new(1.0, p.border))
+        .stroke(Stroke::new(1.0_f32, p.border))
         .rounding(Rounding::same(m.radius_sm))
         .inner_margin(Margin::same(8.0))
         .show(ui, |ui| {

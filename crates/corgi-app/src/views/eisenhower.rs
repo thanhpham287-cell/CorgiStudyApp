@@ -158,7 +158,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
 
         Frame::none()
             .fill(with_alpha(p.warning, if p.is_dark { 36 } else { 28 }))
-            .stroke(Stroke::new(1.0, with_alpha(p.warning, 160)))
+            .stroke(Stroke::new(1.0_f32, with_alpha(p.warning, 160)))
             .rounding(Rounding::same(m.radius_md))
             .inner_margin(Margin::symmetric(12.0, 8.0))
             .show(ui, |ui| {
@@ -278,7 +278,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
         let q4_count = state.eisenhower.buckets.q4.len();
         Frame::none()
             .fill(p.surface)
-            .stroke(Stroke::new(1.0, p.border))
+            .stroke(Stroke::new(1.0_f32, p.border))
             .rounding(Rounding::same(m.radius_md))
             .inner_margin(Margin::symmetric(12.0, 8.0))
             .show(ui, |ui| {
@@ -333,7 +333,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
                     .show(ui.ctx(), |ui| {
                         Frame::none()
                             .fill(p.elevated)
-                            .stroke(Stroke::new(1.5, p.primary))
+                            .stroke(Stroke::new(1.5_f32, p.primary))
                             .rounding(Rounding::same(m.radius_sm))
                             .inner_margin(Margin::symmetric(10.0, 6.0))
                             .show(ui, |ui| {
@@ -567,11 +567,11 @@ fn render_task_card(
     };
 
     let stroke = if is_selected {
-        Stroke::new(1.5, q_color)
+        Stroke::new(1.5_f32, q_color)
     } else if is_active_pomo {
-        Stroke::new(1.2, p.primary)
+        Stroke::new(1.2_f32, p.primary)
     } else {
-        Stroke::new(1.0, p.border)
+        Stroke::new(1.0_f32, p.border)
     };
 
     let card_resp = Frame::none()

@@ -264,7 +264,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
 
                     egui::Frame::none()
                         .fill(p.card)
-                        .stroke(Stroke::new(1.0, p.border))
+                        .stroke(Stroke::new(1.0_f32, p.border))
                         .rounding(egui::Rounding::same(m.radius_md))
                         .inner_margin(egui::Margin::symmetric(12.0, 8.0))
                         .show(ui, |ui| {

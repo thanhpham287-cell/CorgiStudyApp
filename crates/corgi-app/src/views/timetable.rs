@@ -563,7 +563,7 @@ fn render_slot_modal(ctx: &egui::Context, state: &mut AppState, p: &Palette) {
                         ui.painter().circle_stroke(
                             rect.center(),
                             8.5,
-                            Stroke::new(2.0, p.text_strong),
+                            Stroke::new(2.0_f32, p.text_strong),
                         );
                     }
                     if resp.on_hover_text(*name).clicked() {

@@ -134,7 +134,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
             // Mini Lo-fi player pill
             Frame::none()
                 .fill(p.surface_alt)
-                .stroke(Stroke::new(1.0, p.border))
+                .stroke(Stroke::new(1.0_f32, p.border))
                 .rounding(Rounding::same(m.radius_sm))
                 .inner_margin(Margin::symmetric(8.0, 3.0))
                 .show(ui, |ui| {
@@ -214,7 +214,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
                     p.surface_alt
                 })
                 .stroke(Stroke::new(
-                    1.0,
+                    1.0_f32,
                     if state.pomodoro.running {
                         p.primary
                     } else {
@@ -292,7 +292,7 @@ fn show_ambient_popover(ctx: &egui::Context, state: &mut AppState, pos: Pos2) {
         .show(ctx, |ui| {
             Frame::none()
                 .fill(p.elevated)
-                .stroke(Stroke::new(1.0, p.border_strong))
+                .stroke(Stroke::new(1.0_f32, p.border_strong))
                 .rounding(Rounding::same(m.radius_lg))
                 .inner_margin(Margin::same(14.0))
                 .shadow(egui::epaint::Shadow {
