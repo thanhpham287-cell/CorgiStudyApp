@@ -1,0 +1,42 @@
+# Rust build artifacts
+/target/
+**/target/
+
+# Note: Cargo.lock is intentionally tracked because this is an application (binary) workspace
+# with pinned MSRV-compatible dependency versions (rustc 1.81.0+).
+# Do NOT ignore Cargo.lock.
+
+# macOS, Linux & Windows installer / bundle artifacts (only built inside GitHub Actions)
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.app
+*.app/
+*.dmg
+*.pkg
+*.deb
+*.AppImage
+*.exe
+*.msi
+
+# Editor & IDE directories / swap files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
+
+# Local temporary, cache & backup files
+.tmp.*
+**/.tmp.*
+*.log
+Cache/
+dist/
+dmg_stage/
+deb_stage/
+tar_stage/
+stage_win/
+CorgiStudy*.zip
+CorgiStudy*.tar.gz

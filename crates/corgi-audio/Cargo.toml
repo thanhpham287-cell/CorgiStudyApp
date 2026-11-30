@@ -1,0 +1,15 @@
+[package]
+name = "corgi-audio"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rodio = { version = "0.19", default-features = false, features = ["symphonia-mp3", "symphonia-wav", "symphonia-vorbis", "symphonia-flac"] }
+ureq = { version = "2.10", default-features = false, features = ["tls"] }
+# Pin transitive crates whose newer releases require Rust edition 2024 / MSRV > 1.81
+url = ">=2.5, <=2.5.2"
+zeroize = ">=1.7, <=1.8.1"
+encoding_rs = ">=0.8.33, <=0.8.35"
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+coreaudio-sys = ">=0.2.15, <=0.2.16"

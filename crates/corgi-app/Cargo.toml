@@ -1,0 +1,20 @@
+[package]
+name = "corgi-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow"] }
+egui = { version = "0.29", default-features = false }
+chrono = "0.4"
+corgi-core = { path = "../corgi-core" }
+corgi-ui = { path = "../corgi-ui" }
+corgi-audio = { path = "../corgi-audio" }
+# Pin transitive crates whose newer releases require Rust edition 2024 / MSRV > 1.81
+ahash = "=0.8.11"
+jobserver = "=0.1.32"
+image = { version = "=0.25.5", default-features = false }
+indexmap = "=2.6.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+eframe = { version = "0.29", default-features = false, features = ["glow", "x11", "wayland"] }
