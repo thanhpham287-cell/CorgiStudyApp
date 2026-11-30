@@ -182,7 +182,7 @@ pub fn show(ui: &mut Ui, state: &mut AppState) {
 
                     egui::Frame::none()
                         .fill(col_fill)
-                        .stroke(Stroke::new(if is_today { 1.5 } else { 1.0 }, col_border))
+                        .stroke(Stroke::new(if is_today { 1.5_f32 } else { 1.0_f32 }, col_border))
                         .rounding(egui::Rounding::same(m.radius_lg))
                         .inner_margin(egui::Margin::same(10.0))
                         .show(ui, |ui| {

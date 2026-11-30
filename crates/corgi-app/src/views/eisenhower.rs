@@ -464,7 +464,7 @@ fn render_quadrant(
             p.card
         })
         .stroke(Stroke::new(
-            if is_drop_hovered { 2.0 } else { 1.0 },
+            if is_drop_hovered { 2.0_f32 } else { 1.0_f32 },
             if is_drop_hovered { q_color } else { p.border },
         ))
         .rounding(Rounding::same(m.radius_lg))
